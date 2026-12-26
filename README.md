@@ -8,6 +8,12 @@ Built by **Atigbi Egbaseimokumor — Marine & Renewable Energy Engineer** for UK
 
 *Photorealistic illustrative render embedded for GitHub display; the downloadable package also includes the 2048×1152 HD JPG. It is not a photograph of a real site.*
 
+
+https://github.com/user-attachments/assets/92e1d110-ed2d-4c18-b506-b7aba266b1b9
+
+*Illustrative HD hero video of an offshore wind farm and coastal grid connection.*
+
+
 ![Animated wind, battery and market energy flow](assets/market_energy_flow_animated.svg)
 
 > **Data honesty:** the bundled 30-day wind, forecast and price series are synthetic and deterministic, calibrated to plausible GB ranges. A small real sample fetched from official Elexon/NESO APIs is stored separately in `sample_data/real_api/` with provenance. This is not live trading, financial advice or settlement-grade CfD/imbalance modelling.
