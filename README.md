@@ -6,7 +6,7 @@ Built by **Atigbi Egbaseimokumor — Marine & Renewable Energy Engineer** for UK
 
 ![Illustrative offshore wind farm and coastal battery site](assets/wind_farm_market_hero.svg)
 
-*The repository uses this SVG so the visual renders after a text-based GitHub upload. The downloadable package includes a 2048×1152 photorealistic HD JPG, used first by the dashboard when present. Both are illustrative renders, not photographs of a real site.*
+*Photorealistic illustrative render embedded for GitHub display; the downloadable package also includes the 2048×1152 HD JPG. It is not a photograph of a real site.*
 
 ![Animated wind, battery and market energy flow](assets/market_energy_flow_animated.svg)
 
