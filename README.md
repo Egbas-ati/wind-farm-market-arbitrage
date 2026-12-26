@@ -9,9 +9,15 @@ Built by **Atigbi Egbaseimokumor — Marine & Renewable Energy Engineer** for UK
 *Photorealistic illustrative render embedded for GitHub display; the downloadable package also includes the 2048×1152 HD JPG. It is not a photograph of a real site.*
 
 
-https://github.com/user-attachments/assets/92e1d110-ed2d-4c18-b506-b7aba266b1b9
+**▶ Watch the narrated HD project presentation — professional audio explains the engineering work, methods and headline results.**
 
-*Illustrative HD hero video of an offshore wind farm and coastal grid connection.*
+https://github.com/user-attachments/assets/4e8df9c3-d394-4f9c-a01f-74fd89721582
+
+
+
+
+
+
 
 
 ![Animated wind, battery and market energy flow](assets/market_energy_flow_animated.svg)
