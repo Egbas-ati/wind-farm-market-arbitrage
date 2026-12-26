@@ -1,0 +1,35 @@
+{
+  "retrieved_at_utc": "2026-12-26T15:53:11.034945+00:00",
+  "samples": [
+    {
+      "dataset": "Elexon Market Index Data",
+      "endpoint_or_error": "https://data.elexon.co.uk/bmrs/api/v1/balancing/pricing/market-index?from=2026-12-20T00%3A00Z&to=2026-12-21T00%3A00Z&dataProviders=APXMIDP&format=json",
+      "rows": 49,
+      "period": "2026-12-20 settlement day (provider APXMIDP)"
+    },
+    {
+      "dataset": "Elexon system prices",
+      "endpoint_or_error": "https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/system-prices/2026-12-20?format=json",
+      "rows": 48,
+      "period": "2026-12-20 settlement day"
+    },
+    {
+      "dataset": "NESO day-ahead wind forecast resources",
+      "endpoint_or_error": "https://api.neso.energy/api/3/action/package_show?id=day-ahead-wind-forecast",
+      "rows": 11,
+      "period": "resource catalogue at retrieval"
+    },
+    {
+      "dataset": "NESO day-ahead wind forecast sample",
+      "endpoint_or_error": "https://api.neso.energy/api/3/action/datastore_search?resource_id=b2f03146-f05d-4824-a663-3a4f36090c71&limit=96",
+      "rows": 48,
+      "period": "first 96 records returned"
+    },
+    {
+      "dataset": "NESO Carbon Intensity current",
+      "endpoint_or_error": "https://api.carbonintensity.org.uk/intensity",
+      "rows": 1,
+      "period": "current half hour at retrieval"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Data sources and provenance
+
+Accessed **2026-12-26**. Bundled 30-day simulation series are **synthetic deterministic** data. A small real sample was fetched from official APIs and saved under `sample_data/real_api/` with `provenance.json`; it is used for provenance/calibration context, not silently substituted into the default simulation.
+
+| Source | Publisher | URL | Dataset/value used | Geography/period | Licence/notes | Classification |
+|---|---|---|---|---|---|---|
+| BMRS Insights API documentation — Market Index Data | Elexon | https://bmrs.elexon.co.uk/api-documentation/endpoint/balancing/pricing/market-index | Endpoint design; real sample: APXMIDP Market Index prices, 49 rows returned for 2026-12-20 request window | GB, 2026-12-20 | Public API; follow Elexon BMRS data licence/terms and attribution | Published real sample |
+| BMRS Insights system prices | Elexon | https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/system-prices/2026-12-20?format=json | Real sample: 48 settlement periods, system sell/buy prices and net imbalance volume | GB, 2026-12-20 | Public API; follow Elexon terms | Published real sample |
+| Day Ahead Wind Forecast | NESO | https://www.neso.energy/data-portal/day-ahead-wind-forecast | Real sample: resource catalogue plus 48 forecast records returned at retrieval; capacity 26,307 MW in sample | GB transmission-connected wind, forecast from 2026-12-27 | NESO Open Data Licence | Published real sample |
+| Embedded Wind and Solar Forecasts | NESO | https://www.neso.energy/data-portal/embedded-wind-and-solar-forecasts | Documented route for embedded wind/solar forecast calibration | GB, half-hourly up to 14 days ahead | NESO Open Data Licence | Published source route |
+| Carbon Intensity API | NESO / Carbon Intensity service | https://api.carbonintensity.org.uk/intensity | Real sample: current half hour at retrieval, forecast 37 and actual 46 gCO2/kWh | GB, 2026-12-26 15:00–15:30 UTC | Check API terms/attribution before redistribution | Published real sample |
+| GHG conversion factors 2026 | DESNZ | https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026 | Electricity factor 0.13096 kgCO2e/kWh, used as 0.13096 tCO2e/MWh | UK, 2026 factor set | Open Government Licence v3.0 | Published factor |
+| CfD Allocation Round 6 results analysis | Offshore Renewable Energy Catapult summarising DESNZ results | https://ore.catapult.org.uk/resource-hub/blog/allocation-round-6-results-and-analysis | Context: fixed-bottom offshore wind £58.87/MWh new projects and £54.23/MWh permitted-reduction projects, both **2012 prices** | UK AR6, results 3 Sep 2024 | Reputable sector summary; verify contract terms with DESNZ/LCCC | Published context |
+| Default simulation series | This project | `src/wind_market/simulation.py` | 30 days, half-hourly wind, forecast, Market Index and system prices | Synthetic GB-like site | MIT project code; data are simulated | Synthetic assumption |
+| Battery/CfD/finance defaults | This project | `src/wind_market/config.py` | 20 MW/40 MWh, 88% RTE, £12/MWh degradation, £82/MWh current-price CfD strike input | Screening assumptions | Editable; not quotations or contract terms | Assumed parameter |
+
+## Calibration route
+Replace synthetic prices with Elexon Market Index/system-price history, replace forecast shape with NESO wind forecasts scaled to site capacity, and calibrate wind speed/power with site SCADA, met mast, lidar or reanalysis data. Preserve settlement timezone, missing-period handling, price-provider choice and licence attribution. Do not mix real and synthetic rows without a classification column.

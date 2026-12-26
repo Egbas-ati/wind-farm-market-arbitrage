@@ -1,0 +1,3 @@
+asset_id,asset_name,capacity_mw,energy_mwh
+WIND100,Offshore wind farm,100,
+BESS20_40,Co-located battery,20,40

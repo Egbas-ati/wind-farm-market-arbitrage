@@ -1,0 +1,32 @@
+Generation MWh = SUMX(fact_half_hourly, fact_half_hourly[actual_wind_mw] * 0.5)
+Wind Export MWh = SUMX(fact_half_hourly, fact_half_hourly[wind_export_mw] * 0.5)
+Net Export MWh = SUMX(fact_half_hourly, fact_half_hourly[net_export_mw] * 0.5)
+Curtailed MWh = SUMX(fact_half_hourly, fact_half_hourly[curtailed_mw] * 0.5)
+Charged MWh = SUMX(fact_half_hourly, fact_half_hourly[charge_mw] * 0.5)
+Discharged MWh = SUMX(fact_half_hourly, fact_half_hourly[discharge_mw] * 0.5)
+Merchant Revenue = SUM(fact_half_hourly[merchant_revenue_gbp])
+CfD Revenue = SUM(fact_half_hourly[cfd_revenue_gbp])
+Imbalance Revenue = SUM(fact_half_hourly[imbalance_revenue_gbp])
+Degradation Cost = SUM(fact_half_hourly[degradation_cost_gbp])
+Net Revenue = SUM(fact_half_hourly[net_revenue_gbp])
+Capture Price = DIVIDE(SUMX(fact_half_hourly, fact_half_hourly[wind_export_mw] * fact_half_hourly[market_index_price_gbp_mwh]), SUM(fact_half_hourly[wind_export_mw]))
+Baseload Price = AVERAGE(fact_half_hourly[market_index_price_gbp_mwh])
+Capture Rate % = DIVIDE([Capture Price], [Baseload Price])
+Capacity Factor % = DIVIDE(AVERAGE(fact_half_hourly[actual_wind_mw]), 100)
+Availability % = AVERAGE(fact_half_hourly[availability_pct]) / 100
+Forecast MAE MW = AVERAGEX(fact_half_hourly, ABS(fact_half_hourly[actual_wind_mw] - fact_half_hourly[forecast_wind_mw]))
+Forecast RMSE MW = SQRT(AVERAGEX(fact_half_hourly, (fact_half_hourly[actual_wind_mw] - fact_half_hourly[forecast_wind_mw])^2))
+Forecast Bias MW = AVERAGEX(fact_half_hourly, fact_half_hourly[actual_wind_mw] - fact_half_hourly[forecast_wind_mw])
+Negative Price Periods = COUNTROWS(FILTER(fact_half_hourly, fact_half_hourly[market_index_price_gbp_mwh] < 0))
+Negative Price MWh = SUMX(FILTER(fact_half_hourly, fact_half_hourly[market_index_price_gbp_mwh] < 0), fact_half_hourly[wind_export_mw] * 0.5)
+Peak Export MW = MAX(fact_half_hourly[net_export_mw])
+Equivalent Full Cycles = DIVIDE([Discharged MWh], 40)
+Charge Weighted Price = DIVIDE(SUMX(fact_half_hourly, fact_half_hourly[charge_mw] * fact_half_hourly[market_index_price_gbp_mwh]), SUM(fact_half_hourly[charge_mw]))
+Discharge Weighted Price = DIVIDE(SUMX(fact_half_hourly, fact_half_hourly[discharge_mw] * fact_half_hourly[market_index_price_gbp_mwh]), SUM(fact_half_hourly[discharge_mw]))
+Arbitrage Spread Captured = [Discharge Weighted Price] - [Charge Weighted Price]
+Carbon Avoided tCO2e = [Net Export MWh] * 0.13096
+Incremental vs Merchant = [Net Revenue] - CALCULATE([Net Revenue], dim_strategy[strategy] = "merchant_wind", ALL(dim_strategy))
+Curtailment Avoided MWh = CALCULATE([Curtailed MWh], dim_strategy[strategy] = "merchant_wind", ALL(dim_strategy)) - [Curtailed MWh]
+Revenue per MWh Generated = DIVIDE([Net Revenue], [Generation MWh])
+Battery Throughput MWh = [Charged MWh] + [Discharged MWh]
+Average SOC % = AVERAGE(fact_half_hourly[soc_pct])

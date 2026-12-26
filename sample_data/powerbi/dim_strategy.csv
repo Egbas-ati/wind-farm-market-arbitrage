@@ -1,0 +1,8 @@
+strategy,strategy_name,is_perfect_foresight
+merchant_wind,Merchant wind only,False
+cfd_wind,CfD-supported wind,False
+battery_arbitrage,Wind + battery price arbitrage,False
+curtailment_capture,Wind + battery curtailment capture,False
+imbalance_mitigation,Wind + battery forecast-error mitigation,False
+combined_value_stack,Combined optimisation / value stacking,False
+perfect_foresight,Perfect-foresight upper bound (not tradable),True
